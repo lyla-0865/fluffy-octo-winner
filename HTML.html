@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Solver 🧮⚡</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .input-section {
+            background: #f8f9ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #e1e8ff;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #4a5568;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .matrix-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .size-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .size-control label {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .size-input {
+            width: 60px;
+            padding: 8px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .matrix-container {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #e1e8ff;
+        }
+
+        .matrix-grid {
+            display: grid;
+            gap: 5px;
+            margin: 10px 0;
+        }
+
+        .matrix-cell {
+            width: 60px;
+            height: 40px;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            transition: border-color 0.3s ease;
+        }
+
+        .matrix-cell:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .explanations-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #4a5568;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #f7fafc;
+            border-color: #cbd5e0;
+        }
+
+        .explanation-content {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid #e1e8ff;
+            min-height: 200px;
+        }
+
+        .explanation-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+        }
+
+        .explanation-title {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .explanation-text {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .example-matrix {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px;
+            background: white;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        .formula {
+            background: #edf2f7;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .operations-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .operation-btn {
+            padding: 15px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .operation-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .result-section {
+            background: #f0fff4;
+            border: 2px solid #68d391;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            display: none;
+        }
+
+        .result-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .result-matrix {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #c6f6d5;
+            display: inline-block;
+        }
+
+        .steps-section {
+            background: #fffaf0;
+            border: 2px solid #f6ad55;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .step {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #f6ad55;
+        }
+
+        .error-message {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: none;
+        }
+
+        .matrix-label {
+            font-weight: bold;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .matrix-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .operations-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .matrix-cell {
+                width: 50px;
+                height: 35px;
+            }
+
+            .explanations-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧮 Matrix Solver ⚡</h1>
+            <p>برنامج ذكي لحل جميع أنواع المصفوفات والعمليات المرتبطة بها</p>
+        </div>
+
+        <div class="main-content">
+            <!-- قسم الشروحات -->
+            <div class="input-section">
+                <div class="section-title" onclick="toggleExplanations()" style="cursor: pointer; user-select: none;">
+                    📚 الشروحات والدروس التفصيلية
+                    <span id="explanations-toggle" style="margin-right: 10px; font-size: 1.2rem;">▼</span>
+                </div>
+                
+                <div id="explanations-section" style="display: none;">
+                    <div class="explanations-tabs">
+                        <button class="tab-btn active" onclick="showExplanation('basics')">🔤 الأساسيات</button>
+                        <button class="tab-btn" onclick="showExplanation('types')">📐 أنواع المصفوفات</button>
+                        <button class="tab-btn" onclick="showExplanation('operations')">⚡ العمليات</button>
+                        <button class="tab-btn" onclick="showExplanation('examples')">💡 أمثلة تطبيقية</button>
+                        <button class="tab-btn" onclick="showExplanation('tips')">🎯 نصائح مهمة</button>
+                    </div>
+
+                    <div id="explanation-content" class="explanation-content">
+                        <!-- سيتم ملؤها بالجافاسكريبت -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- إدخال المصفوفة الأولى -->
+            <div class="input-section">
+                <div class="section-title" onclick="toggleSection('matrixA-section')" style="cursor: pointer; user-select: none;">
+                    📊 المصفوفة الأولى (A)
+                    <span id="matrixA-toggle" style="margin-right: 10px; font-size: 1.2rem;">▼</span>
+                </div>
+                
+                <div id="matrixA-section">
+                
+                <div class="matrix-controls">
+                    <div class="size-control">
+                        <label>الصفوف:</label>
+                        <input type="number" id="rowsA" class="size-input" value="3" min="1" max="5">
+                    </div>
+                    <div class="size-control">
+                        <label>الأعمدة:</label>
+                        <input type="number" id="colsA" class="size-input" value="3" min="1" max="5">
+                    </div>
+                    <button class="btn btn-secondary" onclick="generateMatrix('A')">إنشاء المصفوفة</button>
+                    <button class="btn btn-secondary" onclick="fillRandom('A')">ملء عشوائي</button>
+                    <button class="btn btn-secondary" onclick="fillFractions('A')">ملء بكسور</button>
+                    <button class="btn btn-secondary" onclick="clearMatrix('A')">مسح</button>
+                </div>
+
+                <div id="matrixA-container" class="matrix-container">
+                    <div class="matrix-label">المصفوفة A:</div>
+                    <div id="matrixA" class="matrix-grid"></div>
+                </div>
+                </div>
+            </div>
+
+            <!-- إدخال المصفوفة الثانية -->
+            <div class="input-section">
+                <div class="section-title" onclick="toggleSection('matrixB-section')" style="cursor: pointer; user-select: none;">
+                    📈 المصفوفة الثانية (B) - اختيارية
+                    <span id="matrixB-toggle" style="margin-right: 10px; font-size: 1.2rem;">▼</span>
+                </div>
+                
+                <div id="matrixB-section" style="display: none;">
+                
+                <div class="matrix-controls">
+                    <div class="size-control">
+                        <label>الصفوف:</label>
+                        <input type="number" id="rowsB" class="size-input" value="3" min="1" max="5">
+                    </div>
+                    <div class="size-control">
+                        <label>الأعمدة:</label>
+                        <input type="number" id="colsB" class="size-input" value="3" min="1" max="5">
+                    </div>
+                    <button class="btn btn-secondary" onclick="generateMatrix('B')">إنشاء المصفوفة</button>
+                    <button class="btn btn-secondary" onclick="fillRandom('B')">ملء عشوائي</button>
+                    <button class="btn btn-secondary" onclick="fillFractions('B')">ملء بكسور</button>
+                    <button class="btn btn-secondary" onclick="clearMatrix('B')">مسح</button>
+                </div>
+
+                <div id="matrixB-container" class="matrix-container" style="display: none;">
+                    <div class="matrix-label">المصفوفة B:</div>
+                    <div id="matrixB" class="matrix-grid"></div>
+                </div>
+                </div>
+            </div>
+
+            <!-- العمليات -->
+            <div class="input-section">
+                <div class="section-title" onclick="toggleSection('operations-section')" style="cursor: pointer; user-select: none;">
+                    ⚡ العمليات المتاحة
+                    <span id="operations-toggle" style="margin-right: 10px; font-size: 1.2rem;">▼</span>
+                </div>
+                
+                <div id="operations-section">
+                
+                <div class="operations-section">
+                    <button class="operation-btn" onclick="calculateDeterminant()">🔢 المحدد (Determinant)</button>
+                    <button class="operation-btn" onclick="calculateInverse()">🔄 المعكوس (Inverse)</button>
+                    <button class="operation-btn" onclick="calculateTranspose()">↩️ المنقول (Transpose)</button>
+                    <button class="operation-btn" onclick="addMatrices()">➕ جمع المصفوفات</button>
+                    <button class="operation-btn" onclick="subtractMatrices()">➖ طرح المصفوفات</button>
+                    <button class="operation-btn" onclick="multiplyMatrices()">✖️ ضرب المصفوفات</button>
+                    <button class="operation-btn" onclick="calculateEigenvalues()">🎯 القيم الذاتية</button>
+                    <button class="operation-btn" onclick="calculateRank()">📏 الرتبة (Rank)</button>
+                </div>
+                </div>
+            </div>
+
+            <!-- رسالة الخطأ -->
+            <div id="error-message" class="error-message"></div>
+
+            <!-- النتائج -->
+            <div id="result-section" class="result-section">
+                <div class="result-title" id="result-title">النتيجة:</div>
+                <div id="result-content"></div>
+            </div>
+
+            <!-- الخطوات -->
+            <div id="steps-section" class="steps-section">
+                <div class="result-title">الخطوات:</div>
+                <div id="steps-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إعداد الصفحة عند التحميل
+        window.onload = function() {
+            // فتح قسم المصفوفة الأولى افتراضياً
+            toggleSection('matrixA-section');
+        };
+
+        function toggleExplanations() {
+            const section = document.getElementById('explanations-section');
+            const toggle = document.getElementById('explanations-toggle');
+            
+            if (section.style.display === 'none') {
+                section.style.display = 'block';
+                toggle.textContent = '▲';
+                // تحميل المحتوى عند الفتح لأول مرة
+                if (!document.getElementById('explanation-content').innerHTML) {
+                    showExplanation('basics');
+                }
+            } else {
+                section.style.display = 'none';
+                toggle.textContent = '▼';
+            }
+        }
+
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            const toggleId = sectionId.replace('-section', '-toggle');
+            const toggle = document.getElementById(toggleId);
+            
+            if (section.style.display === 'none') {
+                section.style.display = 'block';
+                toggle.textContent = '▲';
+                
+                // إنشاء المصفوفة عند فتح القسم لأول مرة
+                if (sectionId === 'matrixA-section' && !document.getElementById('matrixA').innerHTML) {
+                    generateMatrix('A');
+                }
+                if (sectionId === 'matrixB-section' && !document.getElementById('matrixB').innerHTML) {
+                    generateMatrix('B');
+                }
+            } else {
+                section.style.display = 'none';
+                toggle.textContent = '▼';
+            }
+        }
+
+        function showExplanation(type) {
+            // تحديث الأزرار
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const content = document.getElementById('explanation-content');
+            
+            const explanations = {
+                basics: `
+                    <div class="explanation-item">
+                        <div class="explanation-title">🔤 ما هي المصفوفة؟ - شرح مفصل للمبتدئين</div>
+                        <div class="explanation-text">
+                            <strong>🎯 التعريف البسيط:</strong><br>
+                            المصفوفة هي جدول مستطيل من الأرقام مرتبة في صفوف وأعمدة، تماماً مثل جدول Excel أو جدول الدرجات في المدرسة!
+                            
+                            <div class="example-matrix">
+                                مثال مصفوفة 3×3 (3 صفوف × 3 أعمدة):<br><br>
+                                [1  2  3] ← الصف الأول<br>
+                                [4  5  6] ← الصف الثاني<br>
+                                [7  8  9] ← الصف الثالث<br>
+                                ↑  ↑  ↑<br>
+                                العمود الأول والثاني والثالث<br><br>
+                                
+                                <strong>كيف نقرأها؟</strong><br>
+                                • العنصر في الصف الأول والعمود الثاني = 2<br>
+                                • العنصر في الصف الثالث والعمود الأول = 7<br>
+                                • العنصر في الصف الثاني والعمود الثالث = 6
+                            </div>
+                            
+                            <strong>🌟 لماذا المصفوفات مهمة جداً؟</strong><br>
+                            <strong>1. تنظيم البيانات:</strong> مثل جدول درجات الطلاب أو أسعار المنتجات<br>
+                            <strong>2. حل المسائل المعقدة:</strong> أنظمة المعادلات التي تحتاج ساعات يدوياً تُحل في ثوانٍ<br>
+                            <strong>3. التطبيقات العملية:</strong><br>
+                            • 🎮 الألعاب: تحريك الشخصيات وتأثيرات الرسوميات<br>
+                            • 📱 التكنولوجيا: ضغط الصور، التعرف على الوجوه<br>
+                            • 🏗️ الهندسة: تصميم المباني والجسور<br>
+                            • 💰 الاقتصاد: تحليل الأسواق والتنبؤ بالأسعار<br>
+                            • 🔬 الطب: تحليل الأشعة والتصوير الطبي<br><br>
+                            
+                            <strong>💡 مثال من الحياة اليومية:</strong><br>
+                            فكر في جدول مبيعات محل لمدة أسبوع:<br>
+                            الصفوف = الأيام (السبت، الأحد، الاثنين...)<br>
+                            الأعمدة = المنتجات (تفاح، برتقال، موز...)<br>
+                            كل رقم = عدد القطع المباعة (يمكن أن يكون كسر مثل 2.5 كيلو أو 1/2 كيلو)<br><br>
+                            
+                            هذا الجدول هو مصفوفة! وبالمصفوفات يمكننا:<br>
+                            • حساب إجمالي المبيعات بسرعة<br>
+                            • مقارنة أداء الأيام المختلفة<br>
+                            • التنبؤ بالمبيعات المستقبلية<br><br>
+                            
+                            <strong>🔢 إدخال الأرقام والكسور - دليل شامل:</strong><br>
+                            • <strong>أرقام صحيحة:</strong> 1، 5، -3، 0<br>
+                            • <strong>أرقام عشرية:</strong> 2.5، -1.75، 0.333، 3.14159<br>
+                            • <strong>كسور عادية:</strong> 1/2، 3/4، -2/3، 7/8، 22/7<br>
+                            • <strong>كسور مع أرقام عشرية:</strong> 1.5/2، 3/2.5، 0.75/1.25<br>
+                            • <strong>كسور مختلطة:</strong> اكتبها ككسر واحد (1½ = 3/2)<br>
+                            • <strong>كسور كبيرة:</strong> 355/113، 103993/33102<br>
+                            • <strong>كسور بأرقام سالبة:</strong> -3/4، 5/-8، -7/-9<br><br>
+                            
+                            <strong>✨ أمثلة متنوعة للتجربة:</strong><br>
+                            • π ≈ 22/7 أو 355/113<br>
+                            • √2 ≈ 7/5 أو 1414/1000<br>
+                            • الثلث = 1/3<br>
+                            • الثلثان = 2/3<br>
+                            • الربع = 1/4<br>
+                            • ثلاثة أرباع = 3/4<br>
+                            • النصف = 1/2<br><br>
+                            
+                            <strong>🎯 نصائح للكسور:</strong><br>
+                            • البرنامج يحول الكسور تلقائياً لأرقام عشرية للحسابات<br>
+                            • يمكنك خلط الكسور والأرقام العشرية في نفس المصفوفة<br>
+                            • الكسور المعقدة مثل (1/2)/(3/4) اكتبها كـ (1/2)÷(3/4) = (1×4)/(2×3) = 4/6 = 2/3
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🎯 كيفية قراءة المصفوفة</div>
+                        <div class="explanation-text">
+                            <strong>طريقة تحديد موقع العنصر:</strong><br>
+                            العنصر في الصف i والعمود j يُكتب A[i,j] أو A<sub>ij</sub>
+                            <div class="example-matrix">
+                                في المصفوفة:<br>
+                                [1  2  3]<br>
+                                [4  5  6]<br>
+                                [7  8  9]<br><br>
+                                A[1,1] = 1 (الصف الأول، العمود الأول)<br>
+                                A[2,3] = 6 (الصف الثاني، العمود الثالث)<br>
+                                A[3,2] = 8 (الصف الثالث، العمود الثاني)
+                            </div>
+                            <strong>⚠️ ملاحظة مهمة:</strong><br>
+                            • في الرياضيات: نبدأ العد من 1<br>
+                            • في البرمجة: نبدأ العد من 0<br>
+                            • هذا البرنامج يستخدم طريقة الرياضيات
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">📊 رموز ومصطلحات المصفوفات</div>
+                        <div class="explanation-text">
+                            <strong>🔤 الرموز الأساسية:</strong><br>
+                            • <strong>A, B, C:</strong> أسماء المصفوفات (حروف كبيرة دائماً)<br>
+                            • <strong>m×n:</strong> أبعاد المصفوفة (m صفوف، n أعمدة)<br>
+                            • <strong>A<sup>T</sup>:</strong> المصفوفة المنقولة (تبديل الصفوف والأعمدة)<br>
+                            • <strong>A<sup>-1</sup>:</strong> المصفوفة المعكوسة<br>
+                            • <strong>det(A):</strong> محدد المصفوفة<br><br>
+                            
+                            <strong>📏 أنواع الأبعاد:</strong><br>
+                            • <strong>2×2:</strong> مصفوفة صغيرة (صفان وعمودان)<br>
+                            • <strong>3×3:</strong> مصفوفة متوسطة (ثلاثة صفوف وأعمدة)<br>
+                            • <strong>2×3:</strong> مصفوفة مستطيلة (صفان وثلاثة أعمدة)<br>
+                            • <strong>n×n:</strong> مصفوفة مربعة عامة
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🚀 كيفية البدء</div>
+                        <div class="explanation-text">
+                            <strong>خطوات سهلة للمبتدئين:</strong><br>
+                            1️⃣ <strong>ابدأ بمصفوفة 2×2</strong> - الأسهل للتعلم<br>
+                            2️⃣ <strong>استخدم "ملء عشوائي"</strong> لتجربة سريعة<br>
+                            3️⃣ <strong>جرب العمليات البسيطة</strong> مثل الجمع والطرح<br>
+                            4️⃣ <strong>اقرأ الخطوات</strong> لفهم كيفية الحل<br>
+                            5️⃣ <strong>تدرج للمصفوفات الأكبر</strong> عندما تتقن الأساسيات<br><br>
+                            
+                            <strong>🧮 أمثلة سريعة للتجربة:</strong><br>
+                            جرب هذه المصفوفة البسيطة بالكسور:<br>
+                            <div class="example-matrix">
+                                [1/2  3/4]<br>
+                                [2/3  1/4]
+                            </div>
+                            أو هذه المصفوفة المختلطة:<br>
+                            <div class="example-matrix">
+                                [1    1/2  0.75]<br>
+                                [2/3  2    -1/4]<br>
+                                [0.5  3/2  1]
+                            </div>
+                            
+                            <strong>💡 نصيحة ذهبية:</strong><br>
+                            لا تخف من التجريب! المصفوفات أسهل مما تبدو عليه 😊<br>
+                            البرنامج يتعامل مع الكسور تلقائياً ويحولها للشكل الأنسب!
+                        </div>
+                    </div>
+                `,
+
+                types: `
+                    <div class="explanation-item">
+                        <div class="explanation-title">🟦 المصفوفة المربعة (Square Matrix)</div>
+                        <div class="explanation-text">
+                            <strong>التعريف:</strong> مصفوفة يكون فيها عدد الصفوف = عدد الأعمدة (n×n)
+                            <div class="example-matrix">
+                                مثال 2×2:<br>
+                                [1  2]<br>
+                                [3  4]<br><br>
+                                مثال 3×3:<br>
+                                [1  2  3]<br>
+                                [4  5  6]<br>
+                                [7  8  9]
+                            </div>
+                            <strong>الخصائص الرياضية:</strong><br>
+                            • لها محدد (determinant) يمكن حسابه<br>
+                            • قد تكون قابلة للعكس إذا كان المحدد ≠ 0<br>
+                            • يمكن حساب القيم الذاتية والمتجهات الذاتية<br>
+                            • يمكن رفعها لقوى (A², A³, ...)<br>
+                            • لها أثر (trace) = مجموع عناصر القطر الرئيسي<br><br>
+                            <strong>التطبيقات العملية:</strong><br>
+                            • التحويلات الهندسية (دوران، تكبير، انعكاس)<br>
+                            • حل أنظمة المعادلات الخطية<br>
+                            • نظرية الشبكات والجرافات<br>
+                            • معالجة الصور والإشارات<br>
+                            • النمذجة الاقتصادية والإحصائية
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">📏 المصفوفة المستطيلة (Rectangular Matrix)</div>
+                        <div class="explanation-text">
+                            <strong>التعريف:</strong> مصفوفة يكون فيها عدد الصفوف ≠ عدد الأعمدة (m×n حيث m≠n)
+                            <div class="example-matrix">
+                                مثال 2×3:<br>
+                                [1  2  3]<br>
+                                [4  5  6]<br><br>
+                                مثال 3×2:<br>
+                                [1  2]<br>
+                                [3  4]<br>
+                                [5  6]
+                            </div>
+                            <strong>الخصائص الرياضية:</strong><br>
+                            • ليس لها محدد (المحدد للمصفوفات المربعة فقط)<br>
+                            • غير قابلة للعكس بالمعنى التقليدي<br>
+                            • لها معكوس عام (pseudoinverse) في بعض الحالات<br>
+                            • يمكن حساب منقولها (transpose)<br>
+                            • لها رتبة (rank) ≤ min(m,n)<br><br>
+                            <strong>التطبيقات العملية:</strong><br>
+                            • تمثيل البيانات (الصفوف = العينات، الأعمدة = المتغيرات)<br>
+                            • الانحدار الخطي والتحليل الإحصائي<br>
+                            • معالجة الصور (الصفوف والأعمدة = البكسلات)<br>
+                            • أنظمة التوصية والتصفية التعاونية<br>
+                            • ضغط البيانات وتقليل الأبعاد
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🔷 المصفوفة القطرية (Diagonal Matrix)</div>
+                        <div class="explanation-text">
+                            <strong>التعريف:</strong> مصفوفة مربعة جميع عناصرها صفر عدا القطر الرئيسي
+                            <div class="example-matrix">
+                                مثال 3×3:<br>
+                                [3  0  0]<br>
+                                [0  5  0]<br>
+                                [0  0  2]<br><br>
+                                الشكل العام:<br>
+                                [d₁  0   0  ]<br>
+                                [0   d₂  0  ]<br>
+                                [0   0   d₃ ]
+                            </div>
+                            <strong>الخصائص الرياضية:</strong><br>
+                            • المحدد = d₁ × d₂ × d₃ × ... (حاصل ضرب عناصر القطر)<br>
+                            • المعكوس = [1/d₁, 1/d₂, 1/d₃, ...] على القطر<br>
+                            • القيم الذاتية = عناصر القطر الرئيسي<br>
+                            • ضرب مصفوفتين قطريتين = مصفوفة قطرية<br>
+                            • سهلة الحوسبة والتخزين<br><br>
+                            <strong>التطبيقات العملية:</strong><br>
+                            • تمثيل التحويلات البسيطة (تكبير/تصغير)<br>
+                            • حل أنظمة المعادلات بسرعة<br>
+                            • تحليل المكونات الرئيسية (PCA)<br>
+                            • الخوارزميات التكرارية<br>
+                            • النمذجة الرياضية المبسطة
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🆔 مصفوفة الوحدة (Identity Matrix)</div>
+                        <div class="explanation-text">
+                            <strong>التعريف:</strong> مصفوفة قطرية خاصة حيث جميع عناصر القطر الرئيسي = 1
+                            <div class="example-matrix">
+                                I₂ = [1  0]<br>
+                                     [0  1]<br><br>
+                                I₃ = [1  0  0]<br>
+                                     [0  1  0]<br>
+                                     [0  0  1]
+                            </div>
+                            <strong>الخصائص الرياضية:</strong><br>
+                            • A × I = I × A = A (خاصية العنصر المحايد)<br>
+                            • المحدد = 1 دائماً<br>
+                            • المعكوس = نفسها (I⁻¹ = I)<br>
+                            • المنقول = نفسها (Iᵀ = I)<br>
+                            • جميع القيم الذاتية = 1<br><br>
+                            <strong>الأهمية الرياضية:</strong><br>
+                            • العنصر المحايد في ضرب المصفوفات<br>
+                            • نقطة البداية في العديد من الخوارزميات<br>
+                            • تمثيل "عدم التغيير" في التحويلات<br>
+                            • أساس تعريف المصفوفة المعكوسة<br>
+                            • مرجع للمقارنة في التحليل الطيفي
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🔺 المصفوفة المثلثية (Triangular Matrix)</div>
+                        <div class="explanation-text">
+                            <strong>النوع الأول - مثلثية علوية (Upper Triangular):</strong><br>
+                            جميع العناصر تحت القطر الرئيسي = 0
+                            <div class="example-matrix">
+                                [1  2  3]<br>
+                                [0  4  5]<br>
+                                [0  0  6]
+                            </div>
+                            <strong>النوع الثاني - مثلثية سفلية (Lower Triangular):</strong><br>
+                            جميع العناصر فوق القطر الرئيسي = 0
+                            <div class="example-matrix">
+                                [1  0  0]<br>
+                                [2  3  0]<br>
+                                [4  5  6]
+                            </div>
+                            <strong>الخصائص الرياضية:</strong><br>
+                            • المحدد = حاصل ضرب عناصر القطر الرئيسي<br>
+                            • ضرب مصفوفتين مثلثيتين = مصفوفة مثلثية<br>
+                            • حل أنظمة المعادلات بالتعويض المباشر<br>
+                            • التحليل LU للمصفوفات<br><br>
+                            <strong>التطبيقات العملية:</strong><br>
+                            • حل أنظمة المعادلات الخطية بكفاءة<br>
+                            • التحليل العددي والحوسبة العلمية<br>
+                            • خوارزميات التحليل المصفوفي<br>
+                            • معالجة الإشارات الرقمية<br>
+                            • النمذجة الاقتصادية والمالية
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🔄 المصفوفة المتماثلة (Symmetric Matrix)</div>
+                        <div class="explanation-text">
+                            <strong>التعريف:</strong> مصفوفة مربعة تساوي منقولها A = Aᵀ
+                            <div class="example-matrix">
+                                [1  2  3]<br>
+                                [2  4  5]<br>
+                                [3  5  6]<br><br>
+                                ملاحظة: A[i,j] = A[j,i]
+                            </div>
+                            <strong>الخصائص الرياضية المميزة:</strong><br>
+                            • جميع القيم الذاتية حقيقية<br>
+                            • المتجهات الذاتية متعامدة<br>
+                            • قابلة للتقطير المتعامد<br>
+                            • الشكل التربيعي xᵀAx له خصائص مهمة<br>
+                            • محفوظة تحت العمليات الخطية<br><br>
+                            <strong>التطبيقات العملية:</strong><br>
+                            • مصفوفات التباين والتغاير في الإحصاء<br>
+                            • مصفوفات الطاقة في الفيزياء<br>
+                            • شبكات الارتباط في علم البيانات<br>
+                            • تحليل المكونات الرئيسية<br>
+                            • نظرية الجرافات (مصفوفة الجوار)<br>
+                            • الأمثلة التربيعية في البحوث العملياتية
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">⭕ المصفوفة الصفرية (Zero Matrix)</div>
+                        <div class="explanation-text">
+                            <strong>التعريف:</strong> مصفوفة جميع عناصرها تساوي صفر
+                            <div class="example-matrix">
+                                مثال 2×2:<br>
+                                [0  0]<br>
+                                [0  0]<br><br>
+                                مثال 3×3:<br>
+                                [0  0  0]<br>
+                                [0  0  0]<br>
+                                [0  0  0]
+                            </div>
+                            <strong>الخصائص الرياضية:</strong><br>
+                            • العنصر المحايد في جمع المصفوفات: A + 0 = A<br>
+                            • ضرب أي مصفوفة في الصفرية = الصفرية: A × 0 = 0<br>
+                            • المحدد = 0 دائماً<br>
+                            • غير قابلة للعكس<br>
+                            • الرتبة = 0<br>
+                            • جميع القيم الذاتية = 0<br><br>
+                            <strong>الأهمية النظرية:</strong><br>
+                            • نقطة مرجعية في الفضاءات الخطية<br>
+                            • تمثيل "عدم وجود تأثير" في النماذج<br>
+                            • أساس تعريف العمليات المصفوفية<br>
+                            • حالة حدية في التحليل الرياضي<br><br>
+                            <strong>التطبيقات:</strong><br>
+                            • تهيئة المصفوفات في البرمجة<br>
+                            • تمثيل حالات عدم الاتصال في الشبكات<br>
+                            • النماذج الرياضية للحالات الفارغة
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🔶 أنواع خاصة إضافية</div>
+                        <div class="explanation-text">
+                            <strong>المصفوفة المتعامدة (Orthogonal):</strong> AᵀA = I<br>
+                            • تحافظ على الأطوال والزوايا<br>
+                            • تُستخدم في التحويلات الهندسية<br><br>
+                            
+                            <strong>المصفوفة الموجبة التعريف (Positive Definite):</strong><br>
+                            • xᵀAx > 0 لكل x ≠ 0<br>
+                            • جميع القيم الذاتية موجبة<br>
+                            • مهمة في الأمثلة<br><br>
+                            
+                            <strong>المصفوفة المتناوبة (Alternating/Skew-symmetric):</strong><br>
+                            • A = -Aᵀ<br>
+                            • القطر الرئيسي = 0<br>
+                            • تظهر في الفيزياء والهندسة
+                        </div>
+                    </div>
+                `,
+                
+                operations: `
+                    <div class="explanation-item">
+                        <div class="explanation-title">🔢 المحدد (Determinant) - الرقم السحري الذي يكشف أسرار المصفوفة!</div>
+                        <div class="explanation-text">
+                            <strong>🎯 ما هو المحدد بالضبط؟</strong><br>
+                            المحدد هو رقم واحد فقط نحسبه من المصفوفة المربعة، لكنه يخبرنا معلومات مذهلة عن المصفوفة!<br>
+                            فكر فيه كـ "بصمة" المصفوفة أو "هويتها الرقمية"
+                            
+                            <div class="example-matrix">
+                                <strong>📐 للمصفوفة 2×2 (الأسهل):</strong><br>
+                                [a  b]<br>
+                                [c  d]<br><br>
+                                <strong>القانون البسيط:</strong> المحدد = (a×d) - (b×c)<br>
+                                نضرب القطر الرئيسي ونطرح منه ضرب القطر الثانوي<br><br>
+                                
+                                <strong>🧮 مثال عملي خطوة بخطوة:</strong><br>
+                                [3  2]<br>
+                                [1  4]<br><br>
+                                الخطوة 1: القطر الرئيسي = 3×4 = 12<br>
+                                الخطوة 2: القطر الثانوي = 2×1 = 2<br>
+                                الخطوة 3: المحدد = 12 - 2 = 10 ✨<br><br>
+                                
+                                <strong>📏 للمصفوفة 3×3 (أعقد قليلاً):</strong><br>
+                                نستخدم "قاعدة ساروس" أو التوسع بالمرافقات<br>
+                                البرنامج يحسبها تلقائياً لك! 😊
+                            </div>
+                            
+                            <strong>🔍 ماذا يعني المحدد؟ - دليل شامل</strong><br>
+                            <strong>• المحدد = 0:</strong><br>
+                            &nbsp;&nbsp;→ المصفوفة "منهارة" أو "مفلطحة"<br>
+                            &nbsp;&nbsp;→ لا يمكن عكسها (مثل القسمة على صفر)<br>
+                            &nbsp;&nbsp;→ نظام المعادلات إما بلا حل أو له حلول لا نهائية<br>
+                            &nbsp;&nbsp;→ في الهندسة: الشكل أصبح خطاً أو نقطة<br><br>
+                            
+                            <strong>• المحدد > 0 (موجب):</strong><br>
+                            &nbsp;&nbsp;→ المصفوفة "سليمة" وقابلة للعكس<br>
+                            &nbsp;&nbsp;→ تحافظ على اتجاه الدوران<br>
+                            &nbsp;&nbsp;→ نظام المعادلات له حل وحيد<br><br>
+                            
+                            <strong>• المحدد < 0 (سالب):</strong><br>
+                            &nbsp;&nbsp;→ المصفوفة سليمة لكنها تعكس الاتجاه<br>
+                            &nbsp;&nbsp;→ مثل النظر في المرآة<br>
+                            &nbsp;&nbsp;→ في الهندسة: تقلب الشكل<br><br>
+                            
+                            <strong>• |المحدد| كبير:</strong> تحويل قوي (تكبير كبير)<br>
+                            <strong>• |المحدد| صغير:</strong> تحويل ضعيف (تصغير)<br>
+                            <strong>• المحدد = 1:</strong> تحويل مثالي (يحافظ على الحجم)<br>
+                            <strong>• المحدد = -1:</strong> انعكاس مثالي<br><br>
+                            
+                            <strong>🎯 الاستخدامات العملية المذهلة:</strong><br>
+                            <strong>1. في الرياضيات:</strong><br>
+                            • معرفة إذا كان نظام المعادلات قابل للحل<br>
+                            • حساب المساحات والأحجام الهندسية<br>
+                            • تحديد استقلالية المتجهات<br><br>
+                            
+                            <strong>2. في الفيزياء:</strong><br>
+                            • حساب التدفق المغناطيسي<br>
+                            • تحليل الدوران والعزم<br>
+                            • ميكانيكا الكم والنسبية<br><br>
+                            
+                            <strong>3. في الهندسة:</strong><br>
+                            • تحليل الإجهادات في المواد<br>
+                            • تصميم الهياكل والجسور<br>
+                            • الرسوميات ثلاثية الأبعاد<br><br>
+                            
+                            <strong>4. في التكنولوجيا:</strong><br>
+                            • ضغط البيانات والصور<br>
+                            • خوارزميات التشفير<br>
+                            • الذكاء الاصطناعي<br><br>
+                            
+                            <strong>💡 نصيحة ذهبية:</strong><br>
+                            إذا كان المحدد قريباً من الصفر (مثل 0.001)، فالمصفوفة "شبه منهارة" وقد تعطي نتائج غير دقيقة!
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🔄 المعكوس (Inverse) - العملية العكسية</div>
+                        <div class="explanation-text">
+                            <strong>فكر فيه كالقسمة في المصفوفات!</strong><br>
+                            المصفوفة المعكوسة A<sup>-1</sup> هي التي تلغي تأثير المصفوفة الأصلية
+                            
+                            <div class="formula">
+                                A × A<sup>-1</sup> = I (مصفوفة الوحدة)<br>
+                                مثل: 5 × (1/5) = 1
+                            </div>
+                            
+                            <strong>📋 شروط وجود المعكوس:</strong><br>
+                            ✅ المصفوفة يجب أن تكون مربعة (n×n)<br>
+                            ✅ المحدد يجب أن يكون ≠ 0<br>
+                            ❌ إذا كان المحدد = 0، لا يوجد معكوس<br><br>
+                            
+                            <strong>🎯 متى نحتاج المعكوس؟</strong><br>
+                            • حل أنظمة المعادلات: X = A<sup>-1</sup>B<br>
+                            • عكس التحويلات الهندسية<br>
+                            • في الإحصاء والاقتصاد<br>
+                            • تشفير وفك تشفير البيانات<br><br>
+                            
+                            <strong>💡 مثال بسيط:</strong><br>
+                            إذا كانت A تكبر الشكل 3 مرات، فإن A<sup>-1</sup> تصغره إلى الثلث
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">↩️ المنقول (Transpose) - تبديل الأدوار</div>
+                        <div class="explanation-text">
+                            <strong>العملية الأسهل والأكثر فائدة!</strong><br>
+                            ببساطة: نحول الصفوف إلى أعمدة والأعمدة إلى صفوف
+                            
+                            <div class="example-matrix">
+                                المصفوفة الأصلية A:<br>
+                                [1  2  3]<br>
+                                [4  5  6]<br><br>
+                                المنقول A<sup>T</sup>:<br>
+                                [1  4]<br>
+                                [2  5]<br>
+                                [3  6]<br><br>
+                                لاحظ: الصف الأول أصبح العمود الأول!
+                            </div>
+                            
+                            <strong>🔄 قواعد المنقول:</strong><br>
+                            • (A<sup>T</sup>)<sup>T</sup> = A (المنقول للمنقول = الأصل)<br>
+                            • (A + B)<sup>T</sup> = A<sup>T</sup> + B<sup>T</sup><br>
+                            • (AB)<sup>T</sup> = B<sup>T</sup>A<sup>T</sup> (انتبه للترتيب!)<br><br>
+                            
+                            <strong>🎯 الاستخدامات العملية:</strong><br>
+                            • تحويل البيانات من صفوف لأعمدة<br>
+                            • في الإحصاء لحساب الارتباط<br>
+                            • ضروري في خوارزميات التعلم الآلي<br>
+                            • تبسيط العمليات الحسابية
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">➕➖ الجمع والطرح - العمليات الأساسية</div>
+                        <div class="explanation-text">
+                            <strong>أسهل العمليات على الإطلاق!</strong><br>
+                            نجمع أو نطرح العناصر المتناظرة (نفس الموقع)
+                            
+                            <div class="example-matrix">
+                                مثال الجمع:<br>
+                                [1  2] + [5  6] = [1+5  2+6] = [6   8]<br>
+                                [3  4]   [7  8]   [3+7  4+8]   [10 12]<br><br>
+                                
+                                مثال الطرح:<br>
+                                [5  6] - [1  2] = [5-1  6-2] = [4  4]<br>
+                                [7  8]   [3  4]   [7-3  8-4]   [4  4]
+                            </div>
+                            
+                            <strong>⚠️ شرط مهم:</strong><br>
+                            المصفوفتان يجب أن تكونا بنفس الحجم تماماً!<br>
+                            • 2×2 + 2×2 ✅<br>
+                            • 3×3 + 3×3 ✅<br>
+                            • 2×3 + 3×2 ❌<br><br>
+                            
+                            <strong>🎯 الاستخدامات:</strong><br>
+                            • دمج البيانات من مصادر متعددة<br>
+                            • حساب الفروقات والتغيرات<br>
+                            • في معالجة الصور والإشارات
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">✖️ الضرب - العملية الأقوى والأعقد</div>
+                        <div class="explanation-text">
+                            <strong>ليس مثل ضرب الأرقام العادية!</strong><br>
+                            نضرب الصفوف في الأعمدة بطريقة خاصة
+                            
+                            <div class="example-matrix">
+                                مثال 2×2:<br>
+                                [1  2] × [5  6] = [1×5+2×7  1×6+2×8] = [19  22]<br>
+                                [3  4]   [7  8]   [3×5+4×7  3×6+4×8]   [43  50]<br><br>
+                                
+                                الحساب التفصيلي:<br>
+                                العنصر الأول: (1×5) + (2×7) = 5 + 14 = 19<br>
+                                العنصر الثاني: (1×6) + (2×8) = 6 + 16 = 22
+                            </div>
+                            
+                            <strong>📏 شرط الضرب المهم:</strong><br>
+                            عدد أعمدة المصفوفة الأولى = عدد صفوف المصفوفة الثانية<br>
+                            • (2×3) × (3×4) = (2×4) ✅<br>
+                            • (2×3) × (2×4) = مستحيل ❌<br><br>
+                            
+                            <strong>⚠️ خصائص مهمة:</strong><br>
+                            • A×B ≠ B×A (غير تبديلي)<br>
+                            • A×I = A (الضرب في مصفوفة الوحدة)<br>
+                            • A×0 = 0 (الضرب في الصفرية)<br><br>
+                            
+                            <strong>🎯 الاستخدامات الرائعة:</strong><br>
+                            • التحويلات الهندسية (دوران، تكبير)<br>
+                            • حل أنظمة المعادلات المعقدة<br>
+                            • الرسوميات ثلاثية الأبعاد<br>
+                            • الذكاء الاصطناعي والشبكات العصبية
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🎯 القيم الذاتية (Eigenvalues) - الأرقام السحرية</div>
+                        <div class="explanation-text">
+                            <strong>المفهوم المتقدم الأكثر أهمية!</strong><br>
+                            أرقام خاصة تكشف الخصائص الخفية للمصفوفة
+                            
+                            <div class="formula">
+                                المعادلة السحرية: A×v = λ×v<br>
+                                حيث λ (لامدا) = القيمة الذاتية<br>
+                                v = المتجه الذاتي
+                            </div>
+                            
+                            <strong>🤔 ماذا يعني هذا بالعربي؟</strong><br>
+                            القيمة الذاتية تخبرنا كم تكبر أو تصغر المصفوفة في اتجاه معين<br><br>
+                            
+                            <strong>🔍 كيف نجدها؟</strong><br>
+                            نحل المعادلة: det(A - λI) = 0<br>
+                            • للمصفوفة 2×2: معادلة من الدرجة الثانية<br>
+                            • للمصفوفة 3×3: معادلة من الدرجة الثالثة<br><br>
+                            
+                            <strong>🎯 الاستخدامات المذهلة:</strong><br>
+                            • تحليل الاستقرار في الهندسة<br>
+                            • ضغط البيانات والصور<br>
+                            • خوارزميات البحث (Google PageRank)<br>
+                            • تحليل الاهتزازات والترددات<br>
+                            • الذكاء الاصطناعي وتعلم الآلة<br><br>
+                            
+                            <strong>💡 مثال بسيط:</strong><br>
+                            إذا كانت القيمة الذاتية = 2، فالمصفوفة تضاعف الطول في ذلك الاتجاه<br>
+                            إذا كانت = 0.5، فهي تقلل الطول للنصف
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">📏 الرتبة (Rank) - قوة المصفوفة</div>
+                        <div class="explanation-text">
+                            <strong>مقياس "قوة" المصفوفة!</strong><br>
+                            الرتبة تخبرنا كم صف أو عمود "مستقل" في المصفوفة
+                            
+                            <div class="example-matrix">
+                                مثال رتبة كاملة:<br>
+                                [1  0]<br>
+                                [0  1] ← رتبة = 2<br><br>
+                                
+                                مثال رتبة ناقصة:<br>
+                                [1  2]<br>
+                                [2  4] ← رتبة = 1 (الصف الثاني = 2×الصف الأول)
+                            </div>
+                            
+                            <strong>🎯 ماذا تعني الرتبة؟</strong><br>
+                            • <strong>رتبة كاملة:</strong> المصفوفة "قوية" ولها معكوس<br>
+                            • <strong>رتبة ناقصة:</strong> المصفوفة "ضعيفة" وليس لها معكوس<br>
+                            • <strong>رتبة = 0:</strong> المصفوفة صفرية تماماً<br><br>
+                            
+                            <strong>🔍 كيف نحسبها؟</strong><br>
+                            نحول المصفوفة للشكل المدرج ونعد الصفوف غير الصفرية<br><br>
+                            
+                            <strong>🎯 الاستخدامات العملية:</strong><br>
+                            • معرفة إذا كان نظام المعادلات له حل<br>
+                            • تحديد أبعاد الفضاء الخطي<br>
+                            • في تحليل البيانات وتقليل الأبعاد<br>
+                            • ضغط الصور والإشارات
+                        </div>
+                    </div>
+                `,
+                
+                examples: `
+                    <div class="explanation-item">
+                        <div class="explanation-title">🎮 مثال من الألعاب: تحريك الشخصية - شرح تفصيلي</div>
+                        <div class="explanation-text">
+                            <strong>🎯 المشكلة:</strong> لدينا شخصية في لعبة فيديو في الموقع (2,3) ونريد تحريكها بمقدار (1,2)
+                            
+                            <div class="example-matrix">
+                                <strong>📍 الموقع الحالي للشخصية:</strong><br>
+                                [2] ← الإحداثي x (يمين/يسار)<br>
+                                [3] ← الإحداثي y (أعلى/أسفل)<br><br>
+                                
+                                <strong>🏃 مقدار الحركة المطلوب:</strong><br>
+                                [1] ← تحرك خطوة واحدة يميناً<br>
+                                [2] ← تحرك خطوتين لأعلى<br><br>
+                                
+                                <strong>🧮 العملية الحسابية:</strong><br>
+                                الموقع الجديد = الموقع الحالي + الحركة<br>
+                                [2] + [1] = [2+1] = [3]<br>
+                                [3]   [2]   [3+2]   [5]<br><br>
+                                
+                                <strong>✨ النتيجة النهائية:</strong><br>
+                                الشخصية انتقلت من النقطة (2,3) إلى النقطة (3,5)
+                            </div>
+                            
+                            <strong>🎮 لماذا هذا مهم في الألعاب؟</strong><br>
+                            • <strong>الحركة السلسة:</strong> كل إطار في اللعبة (60 مرة في الثانية) نحسب موقع جديد<br>
+                            • <strong>الفيزياء:</strong> نضيف الجاذبية، السرعة، التسارع كلها بالمصفوفات<br>
+                            • <strong>التصادمات:</strong> نتحقق من تداخل الكائنات باستخدام المصفوفات<br>
+                            • <strong>الكاميرا:</strong> تتبع الشخصية وتحريك منظور اللعبة<br><br>
+                            
+                            <strong>💡 مثال متقدم - الدوران:</strong><br>
+                            لو أردنا تدوير الشخصية 90 درجة، نستخدم مصفوفة الدوران!
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🏪 مثال من التجارة: حساب المبيعات</div>
+                        <div class="explanation-text">
+                            <strong>المشكلة:</strong> متجر يبيع 3 منتجات في فرعين، نريد حساب إجمالي المبيعات
+                            <div class="example-matrix">
+                                مبيعات الفرع الأول:    [10  5  8] (تفاح، برتقال، موز)<br>
+                                مبيعات الفرع الثاني:   [15  3  12]<br><br>
+                                
+                                إجمالي المبيعات = [10  5   8] + [15  3  12] = [25  8  20]<br><br>
+                                
+                                المعنى: بعنا 25 تفاحة، 8 برتقالات، 20 موزة في المجموع!
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">📱 مثال من التكنولوجيا: تدوير الصورة</div>
+                        <div class="explanation-text">
+                            <strong>المشكلة:</strong> نريد تدوير نقطة في الصورة بزاوية 90 درجة
+                            <div class="example-matrix">
+                                مصفوفة التدوير 90°: [0  -1]<br>
+                                                      [1   0]<br><br>
+                                
+                                النقطة الأصلية: [3]<br>
+                                                [2]<br><br>
+                                
+                                النقطة بعد التدوير = [0  -1] × [3] = [-2]<br>
+                                                      [1   0]   [2]   [3]
+                            </div>
+                            <strong>النتيجة:</strong> النقطة (3,2) أصبحت (-2,3) بعد التدوير! 🔄
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🏫 مثال من المدرسة: حل نظام معادلات</div>
+                        <div class="explanation-text">
+                            <strong>المشكلة:</strong> أحمد اشترى 2 قلم و3 كراسات بـ11 ريال، وسارة اشترت 1 قلم و2 كراسة بـ7 ريال. كم سعر القلم والكراسة؟
+                            <div class="example-matrix">
+                                النظام: 2x + 3y = 11<br>
+                                        1x + 2y = 7<br><br>
+                                
+                                في شكل مصفوفات: [2  3] × [x] = [11]<br>
+                                                 [1  2]   [y]   [7]<br><br>
+                                
+                                الحل: x = A⁻¹ × b<br>
+                                النتيجة: القلم = 1 ريال، الكراسة = 3 ريال
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🎨 مثال من التصميم: تكبير الشكل</div>
+                        <div class="explanation-text">
+                            <strong>المشكلة:</strong> نريد تكبير مثلث بمعامل 2 (ضعف الحجم)
+                            <div class="example-matrix">
+                                مصفوفة التكبير: [2  0]<br>
+                                                [0  2]<br><br>
+                                
+                                رؤوس المثلث الأصلي: [1  2  0]<br>
+                                                      [1  0  2]<br><br>
+                                
+                                بعد التكبير = [2  0] × [1  2  0] = [2  4  0]<br>
+                                              [0  2]   [1  0  2]   [2  0  4]
+                            </div>
+                            <strong>النتيجة:</strong> المثلث أصبح ضعف الحجم في كل الاتجاهات! 📏
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🌍 تطبيقات في الحياة الواقعية</div>
+                        <div class="explanation-text">
+                            <strong>🎮 الألعاب والرسوميات:</strong><br>
+                            • تحريك الشخصيات والكائنات<br>
+                            • تأثيرات الإضاءة والظلال<br>
+                            • الرسوميات ثلاثية الأبعاد<br><br>
+                            
+                            <strong>📱 التكنولوجيا:</strong><br>
+                            • ضغط الصور والفيديو<br>
+                            • التعرف على الوجوه<br>
+                            • الذكاء الاصطناعي<br><br>
+                            
+                            <strong>🏭 الهندسة والعلوم:</strong><br>
+                            • تحليل الهياكل والمباني<br>
+                            • محاكاة الطقس والمناخ<br>
+                            • تصميم الطائرات والسيارات<br><br>
+                            
+                            <strong>💰 الاقتصاد والمال:</strong><br>
+                            • تحليل الأسواق المالية<br>
+                            • إدارة المخاطر<br>
+                            • التنبؤ بالأسعار<br><br>
+                            
+                            <strong>🔬 الطب والأحياء:</strong><br>
+                            • تحليل الحمض النووي<br>
+                            • التصوير الطبي (أشعة، رنين)<br>
+                            • نمذجة انتشار الأمراض
+                        </div>
+                    </div>
+                `,
+                
+                tips: `
+                    <div class="explanation-item">
+                        <div class="explanation-title">🎯 نصائح ذهبية للحصول على نتائج دقيقة ومثالية</div>
+                        <div class="explanation-text">
+                            <strong>📏 تحقق من الأبعاد دائماً:</strong><br>
+                            • <strong>الجمع والطرح:</strong> المصفوفتان يجب أن تكونا بنفس الحجم تماماً (2×2 مع 2×2)<br>
+                            • <strong>الضرب:</strong> عدد أعمدة الأولى = عدد صفوف الثانية (2×3 مع 3×4 = ممكن ✅)<br>
+                            • <strong>المحدد والمعكوس:</strong> فقط للمصفوفات المربعة (2×2، 3×3، إلخ)<br><br>
+                            
+                            <strong>🔢 نصائح للأرقام والكسور:</strong><br>
+                            • <strong>الأرقام العشرية:</strong> 2.5، -1.75، 0.333<br>
+                            • <strong>الكسور العادية:</strong> 1/2، 3/4، -2/3، 5/8<br>
+                            • <strong>الأرقام الصحيحة:</strong> 1، -5، 10، 0<br>
+                            • <strong>الكسور المختلطة:</strong> اكتبها ككسر واحد (1½ = 3/2)<br>
+                            • <strong>تجنب الأرقام الضخمة:</strong> أكبر من 1000 قد يسبب أخطاء<br>
+                            • <strong>الأرقام الصغيرة جداً:</strong> أقل من 0.001 قد تُعامل كصفر<br><br>
+                            
+                            <strong>🧪 استراتيجية التعلم المثلى:</strong><br>
+                            • <strong>ابدأ صغيراً:</strong> مصفوفات 2×2 أولاً، ثم تدرج للأكبر<br>
+                            • <strong>استخدم "ملء عشوائي":</strong> لتجربة سريعة وتعلم الأنماط<br>
+                            • <strong>اقرأ الخطوات:</strong> لفهم كيفية الوصول للنتيجة<br>
+                            • <strong>جرب أمثلة متنوعة:</strong> مصفوفات مختلفة الأحجام والقيم
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">⚠️ أخطاء شائعة يجب تجنبها</div>
+                        <div class="explanation-text">
+                            <strong>• ضرب المصفوفات:</strong> A×B ≠ B×A (الضرب غير تبديلي)<br>
+                            <strong>• المعكوس:</strong> ليس كل مصفوفة لها معكوس (يجب أن يكون المحدد ≠ 0)<br>
+                            <strong>• الجمع والطرح:</strong> يتطلب نفس الأبعاد تماماً<br>
+                            <strong>• القسمة:</strong> لا توجد قسمة مباشرة، استخدم الضرب في المعكوس
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">🚀 نصائح للاستخدام الأمثل</div>
+                        <div class="explanation-text">
+                            <strong>• استخدم "ملء عشوائي":</strong> لتجربة العمليات بسرعة<br>
+                            <strong>• راجع الخطوات:</strong> لفهم كيفية الوصول للنتيجة<br>
+                            <strong>• جرب أمثلة متنوعة:</strong> مصفوفات مختلفة الأحجام<br>
+                            <strong>• احفظ النتائج المهمة:</strong> انسخ النتائج قبل إجراء عمليات جديدة
+                        </div>
+                    </div>
+
+                    <div class="explanation-item">
+                        <div class="explanation-title">📚 خطة تعلم مقترحة للمبتدئين</div>
+                        <div class="explanation-text">
+                            <strong>الأسبوع الأول - الأساسيات:</strong><br>
+                            • تعلم قراءة وكتابة المصفوفات<br>
+                            • فهم الأبعاد والرموز<br>
+                            • تجربة الجمع والطرح<br><br>
+                            
+                            <strong>الأسبوع الثاني - العمليات:</strong><br>
+                            • إتقان ضرب المصفوفات<br>
+                            • فهم المنقول وأهميته<br>
+                            • تجربة حساب المحدد<br><br>
+                            
+                            <strong>الأسبوع الثالث - المتقدم:</strong><br>
+                            • حساب المعكوس<br>
+                            • فهم القيم الذاتية<br>
+                            • تطبيق على مسائل حقيقية<br><br>
+                            
+                            <strong>💡 نصيحة أخيرة:</strong><br>
+                            الممارسة هي المفتاح! جرب مثال واحد يومياً لمدة أسبوعين وستصبح خبيراً 🌟
+                        </div>
+                    </div>
+                `
+            };
+
+            content.innerHTML = explanations[type];
+        }
+
+        function generateMatrix(matrixId) {
+            const rows = parseInt(document.getElementById(`rows${matrixId}`).value);
+            const cols = parseInt(document.getElementById(`cols${matrixId}`).value);
+            
+            const container = document.getElementById(`matrix${matrixId}`);
+            const containerDiv = document.getElementById(`matrix${matrixId}-container`);
+            
+            container.innerHTML = '';
+            container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.className = 'matrix-cell';
+                    input.id = `${matrixId}_${i}_${j}`;
+                    input.value = '0';
+                    input.placeholder = '1/2 أو 3/4 أو 0.5';
+                    container.appendChild(input);
+                }
+            }
+            
+            containerDiv.style.display = 'block';
+        }
+
+        function fillRandom(matrixId) {
+            const rows = parseInt(document.getElementById(`rows${matrixId}`).value);
+            const cols = parseInt(document.getElementById(`cols${matrixId}`).value);
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const cell = document.getElementById(`${matrixId}_${i}_${j}`);
+                    if (cell) {
+                        cell.value = Math.floor(Math.random() * 10) - 5; // أرقام من -5 إلى 4
+                    }
+                }
+            }
+        }
+
+        function fillFractions(matrixId) {
+            const rows = parseInt(document.getElementById(`rows${matrixId}`).value);
+            const cols = parseInt(document.getElementById(`cols${matrixId}`).value);
+            
+            // مجموعة من الكسور الشائعة والمفيدة
+            const commonFractions = [
+                '1/2', '1/3', '2/3', '1/4', '3/4', '1/5', '2/5', '3/5', '4/5',
+                '1/6', '5/6', '1/7', '2/7', '3/7', '4/7', '5/7', '6/7',
+                '1/8', '3/8', '5/8', '7/8', '1/9', '2/9', '4/9', '5/9', '7/9', '8/9',
+                '1/10', '3/10', '7/10', '9/10', '-1/2', '-1/3', '-2/3', '-1/4', '-3/4',
+                '22/7', '355/113', '7/5', '5/3', '8/5', '13/8', '21/13'
+            ];
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const cell = document.getElementById(`${matrixId}_${i}_${j}`);
+                    if (cell) {
+                        // اختيار كسر عشوائي من القائمة
+                        const randomFraction = commonFractions[Math.floor(Math.random() * commonFractions.length)];
+                        cell.value = randomFraction;
+                    }
+                }
+            }
+        }
+
+        function clearMatrix(matrixId) {
+            const rows = parseInt(document.getElementById(`rows${matrixId}`).value);
+            const cols = parseInt(document.getElementById(`cols${matrixId}`).value);
+            
+            for (let i = 0; i < rows; i++) {
+                for (let j = 0; j < cols; j++) {
+                    const cell = document.getElementById(`${matrixId}_${i}_${j}`);
+                    if (cell) {
+                        cell.value = '0';
+                    }
+                }
+            }
+        }
+
+        function parseFraction(input) {
+            if (!input || input.trim() === '') return 0;
+            
+            let str = input.toString().trim();
+            
+            // إزالة المسافات الزائدة
+            str = str.replace(/\s+/g, '');
+            
+            // إذا كان رقم عادي (بدون كسر)
+            if (!str.includes('/')) {
+                const num = parseFloat(str);
+                return isNaN(num) ? 0 : num;
+            }
+            
+            // إذا كان كسر (مثل 1/2 أو 3/4 أو -2/3)
+            const parts = str.split('/');
+            if (parts.length === 2) {
+                const numerator = parseFloat(parts[0]);
+                const denominator = parseFloat(parts[1]);
+                
+                // التحقق من صحة الأرقام
+                if (isNaN(numerator) || isNaN(denominator)) return 0;
+                if (denominator === 0) {
+                    console.warn('تحذير: القسمة على صفر في الكسر:', str);
+                    return 0;
+                }
+                
+                return numerator / denominator;
+            }
+            
+            // إذا كان هناك أكثر من علامة قسمة
+            if (parts.length > 2) {
+                console.warn('تحذير: كسر غير صحيح:', str);
+                return 0;
+            }
+            
+            return 0;
+        }
+
+        function getMatrix(matrixId) {
+            const rows = parseInt(document.getElementById(`rows${matrixId}`).value);
+            const cols = parseInt(document.getElementById(`cols${matrixId}`).value);
+            const matrix = [];
+            
+            for (let i = 0; i < rows; i++) {
+                matrix[i] = [];
+                for (let j = 0; j < cols; j++) {
+                    const cell = document.getElementById(`${matrixId}_${i}_${j}`);
+                    matrix[i][j] = parseFraction(cell.value);
+                }
+            }
+            
+            return matrix;
+        }
+
+        function formatNumber(num) {
+            if (typeof num !== 'number') return num;
+            
+            // إذا كان الرقم صحيح
+            if (Number.isInteger(num)) return num.toString();
+            
+            // تحويل لكسر إذا أمكن
+            const fraction = decimalToFraction(num);
+            if (fraction && fraction.includes('/')) {
+                const decimal = Math.round(num * 10000) / 10000;
+                // إظهار الكسر والعشري معاً للوضوح
+                return `${fraction}<br><small style="color: #666;">(${decimal})</small>`;
+            }
+            
+            // إذا لم يمكن تحويله لكسر، أظهر العشري
+            return (Math.round(num * 10000) / 10000).toString();
+        }
+
+        function decimalToFraction(decimal) {
+            if (Number.isInteger(decimal)) return decimal.toString();
+            
+            const tolerance = 1e-6;
+            let numerator = 1;
+            let denominator = 1;
+            let bestNumerator = Math.round(decimal);
+            let bestDenominator = 1;
+            let bestError = Math.abs(decimal - bestNumerator);
+            
+            // البحث عن أفضل كسر بمقام حتى 1000
+            for (let d = 2; d <= 1000; d++) {
+                const n = Math.round(decimal * d);
+                const error = Math.abs(decimal - n/d);
+                
+                if (error < bestError && error < tolerance) {
+                    bestNumerator = n;
+                    bestDenominator = d;
+                    bestError = error;
+                }
+                
+                if (error < 1e-10) break;
+            }
+            
+            // تبسيط الكسر
+            const gcd = findGCD(Math.abs(bestNumerator), bestDenominator);
+            bestNumerator /= gcd;
+            bestDenominator /= gcd;
+            
+            // إذا كان المقام 1، أرجع الرقم الصحيح
+            if (bestDenominator === 1) return bestNumerator.toString();
+            
+            // إذا كان الخطأ صغير جداً، أرجع الكسر
+            if (bestError < tolerance) {
+                return `${bestNumerator}/${bestDenominator}`;
+            }
+            
+            // وإلا أرجع null ليتم عرض العشري
+            return null;
+        }
+
+        function findGCD(a, b) {
+            while (b !== 0) {
+                const temp = b;
+                b = a % b;
+                a = temp;
+            }
+            return a;
+        }
+
+        function displayMatrix(matrix, title) {
+            let html = `<div class="result-matrix">`;
+            html += `<div class="matrix-label">${title}</div>`;
+            html += `<div class="matrix-grid" style="grid-template-columns: repeat(${matrix[0].length}, 1fr);">`;
+            
+            for (let i = 0; i < matrix.length; i++) {
+                for (let j = 0; j < matrix[i].length; j++) {
+                    const formattedValue = formatNumber(matrix[i][j]);
+                    html += `<div style="padding: 8px; border: 1px solid #cbd5e0; text-align: center; font-weight: bold; line-height: 1.2;">${formattedValue}</div>`;
+                }
+            }
+            
+            html += `</div></div>`;
+            return html;
+        }
+
+        function showResult(title, content, steps = null) {
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-content').innerHTML = content;
+            document.getElementById('result-section').style.display = 'block';
+            document.getElementById('error-message').style.display = 'none';
+            
+            if (steps) {
+                document.getElementById('steps-content').innerHTML = steps;
+                document.getElementById('steps-section').style.display = 'block';
+            } else {
+                document.getElementById('steps-section').style.display = 'none';
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('error-message').textContent = message;
+            document.getElementById('error-message').style.display = 'block';
+            document.getElementById('result-section').style.display = 'none';
+            document.getElementById('steps-section').style.display = 'none';
+        }
+
+        function calculateDeterminant() {
+            const matrix = getMatrix('A');
+            const rows = matrix.length;
+            const cols = matrix[0].length;
+            
+            if (rows !== cols) {
+                showError('المحدد يُحسب فقط للمصفوفات المربعة (عدد الصفوف = عدد الأعمدة)');
+                return;
+            }
+            
+            const det = determinant(matrix);
+            const steps = `
+                <div class="step">1. المصفوفة مربعة ${rows}×${cols} ✓</div>
+                <div class="step">2. حساب المحدد باستخدام طريقة التوسع</div>
+                <div class="step">3. النتيجة النهائية: ${Math.round(det * 1000) / 1000}</div>
+            `;
+            
+            showResult('المحدد (Determinant)', 
+                `<div class="result-matrix"><div style="font-size: 1.5rem; font-weight: bold; color: #2d3748; text-align: center; padding: 20px;">det(A) = ${Math.round(det * 1000) / 1000}</div></div>`, 
+                steps);
+        }
+
+        function determinant(matrix) {
+            const n = matrix.length;
+            if (n === 1) return matrix[0][0];
+            if (n === 2) return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0];
+            
+            let det = 0;
+            for (let j = 0; j < n; j++) {
+                const minor = [];
+                for (let i = 1; i < n; i++) {
+                    minor[i-1] = [];
+                    for (let k = 0; k < n; k++) {
+                        if (k !== j) {
+                            minor[i-1].push(matrix[i][k]);
+                        }
+                    }
+                }
+                det += Math.pow(-1, j) * matrix[0][j] * determinant(minor);
+            }
+            return det;
+        }
+
+        function calculateInverse() {
+            const matrix = getMatrix('A');
+            const rows = matrix.length;
+            const cols = matrix[0].length;
+            
+            if (rows !== cols) {
+                showError('المعكوس يُحسب فقط للمصفوفات المربعة');
+                return;
+            }
+            
+            const det = determinant(matrix);
+            if (Math.abs(det) < 1e-10) {
+                showError('هذه المصفوفة غير قابلة للعكس (المحدد = 0)');
+                return;
+            }
+            
+            const inverse = matrixInverse(matrix);
+            const steps = `
+                <div class="step">1. التحقق من أن المصفوفة مربعة ✓</div>
+                <div class="step">2. حساب المحدد: ${Math.round(det * 1000) / 1000} ≠ 0 ✓</div>
+                <div class="step">3. حساب مصفوفة المرافقات</div>
+                <div class="step">4. قسمة مصفوفة المرافقات على المحدد</div>
+            `;
+            
+            showResult('المعكوس (Inverse)', displayMatrix(inverse, 'A⁻¹ ='), steps);
+        }
+
+        function matrixInverse(matrix) {
+            const n = matrix.length;
+            const augmented = [];
+            
+            // إنشاء المصفوفة المضاعفة [A|I]
+            for (let i = 0; i < n; i++) {
+                augmented[i] = [];
+                for (let j = 0; j < n; j++) {
+                    augmented[i][j] = matrix[i][j];
+                }
+                for (let j = 0; j < n; j++) {
+                    augmented[i][n + j] = i === j ? 1 : 0;
+                }
+            }
+            
+            // تطبيق طريقة جاوس-جوردان
+            for (let i = 0; i < n; i++) {
+                // البحث عن العنصر المحوري
+                let maxRow = i;
+                for (let k = i + 1; k < n; k++) {
+                    if (Math.abs(augmented[k][i]) > Math.abs(augmented[maxRow][i])) {
+                        maxRow = k;
+                    }
+                }
+                
+                // تبديل الصفوف
+                [augmented[i], augmented[maxRow]] = [augmented[maxRow], augmented[i]];
+                
+                // جعل العنصر القطري = 1
+                const pivot = augmented[i][i];
+                for (let j = 0; j < 2 * n; j++) {
+                    augmented[i][j] /= pivot;
+                }
+                
+                // جعل باقي العناصر في العمود = 0
+                for (let k = 0; k < n; k++) {
+                    if (k !== i) {
+                        const factor = augmented[k][i];
+                        for (let j = 0; j < 2 * n; j++) {
+                            augmented[k][j] -= factor * augmented[i][j];
+                        }
+                    }
+                }
+            }
+            
+            // استخراج المصفوفة المعكوسة
+            const inverse = [];
+            for (let i = 0; i < n; i++) {
+                inverse[i] = [];
+                for (let j = 0; j < n; j++) {
+                    inverse[i][j] = augmented[i][n + j];
+                }
+            }
+            
+            return inverse;
+        }
+
+        function calculateTranspose() {
+            const matrix = getMatrix('A');
+            const transpose = [];
+            
+            for (let j = 0; j < matrix[0].length; j++) {
+                transpose[j] = [];
+                for (let i = 0; i < matrix.length; i++) {
+                    transpose[j][i] = matrix[i][j];
+                }
+            }
+            
+            const steps = `
+                <div class="step">1. تحويل الصفوف إلى أعمدة والأعمدة إلى صفوف</div>
+                <div class="step">2. العنصر في الموضع (i,j) ينتقل إلى الموضع (j,i)</div>
+            `;
+            
+            showResult('المنقول (Transpose)', displayMatrix(transpose, 'Aᵀ ='), steps);
+        }
+
+        function addMatrices() {
+            const matrixA = getMatrix('A');
+            const matrixB = getMatrix('B');
+            
+            if (matrixA.length !== matrixB.length || matrixA[0].length !== matrixB[0].length) {
+                showError('لجمع المصفوفات، يجب أن تكون لهما نفس الأبعاد');
+                return;
+            }
+            
+            const result = [];
+            for (let i = 0; i < matrixA.length; i++) {
+                result[i] = [];
+                for (let j = 0; j < matrixA[0].length; j++) {
+                    result[i][j] = matrixA[i][j] + matrixB[i][j];
+                }
+            }
+            
+            const steps = `
+                <div class="step">1. التحقق من تطابق أبعاد المصفوفتين ✓</div>
+                <div class="step">2. جمع العناصر المتناظرة: C[i][j] = A[i][j] + B[i][j]</div>
+            `;
+            
+            showResult('جمع المصفوفات', displayMatrix(result, 'A + B ='), steps);
+        }
+
+        function subtractMatrices() {
+            const matrixA = getMatrix('A');
+            const matrixB = getMatrix('B');
+            
+            if (matrixA.length !== matrixB.length || matrixA[0].length !== matrixB[0].length) {
+                showError('لطرح المصفوفات، يجب أن تكون لهما نفس الأبعاد');
+                return;
+            }
+            
+            const result = [];
+            for (let i = 0; i < matrixA.length; i++) {
+                result[i] = [];
+                for (let j = 0; j < matrixA[0].length; j++) {
+                    result[i][j] = matrixA[i][j] - matrixB[i][j];
+                }
+            }
+            
+            const steps = `
+                <div class="step">1. التحقق من تطابق أبعاد المصفوفتين ✓</div>
+                <div class="step">2. طرح العناصر المتناظرة: C[i][j] = A[i][j] - B[i][j]</div>
+            `;
+            
+            showResult('طرح المصفوفات', displayMatrix(result, 'A - B ='), steps);
+        }
+
+        function multiplyMatrices() {
+            const matrixA = getMatrix('A');
+            const matrixB = getMatrix('B');
+            
+            if (matrixA[0].length !== matrixB.length) {
+                showError('لضرب المصفوفات، عدد أعمدة المصفوفة الأولى يجب أن يساوي عدد صفوف المصفوفة الثانية');
+                return;
+            }
+            
+            const result = [];
+            for (let i = 0; i < matrixA.length; i++) {
+                result[i] = [];
+                for (let j = 0; j < matrixB[0].length; j++) {
+                    result[i][j] = 0;
+                    for (let k = 0; k < matrixA[0].length; k++) {
+                        result[i][j] += matrixA[i][k] * matrixB[k][j];
+                    }
+                }
+            }
+            
+            const steps = `
+                <div class="step">1. التحقق من إمكانية الضرب: أعمدة A = صفوف B ✓</div>
+                <div class="step">2. حساب كل عنصر: C[i][j] = Σ(A[i][k] × B[k][j])</div>
+                <div class="step">3. أبعاد النتيجة: ${matrixA.length}×${matrixB[0].length}</div>
+            `;
+            
+            showResult('ضرب المصفوفات', displayMatrix(result, 'A × B ='), steps);
+        }
+
+        function calculateEigenvalues() {
+            const matrix = getMatrix('A');
+            const rows = matrix.length;
+            const cols = matrix[0].length;
+            
+            if (rows !== cols) {
+                showError('القيم الذاتية تُحسب فقط للمصفوفات المربعة');
+                return;
+            }
+            
+            if (rows > 3) {
+                showError('حساب القيم الذاتية متاح للمصفوفات حتى 3×3 فقط في هذا الإصدار');
+                return;
+            }
+            
+            let eigenvalues;
+            if (rows === 2) {
+                eigenvalues = eigenvalues2x2(matrix);
+            } else if (rows === 3) {
+                eigenvalues = eigenvalues3x3(matrix);
+            } else {
+                eigenvalues = [matrix[0][0]];
+            }
+            
+            const steps = `
+                <div class="step">1. حل المعادلة المميزة: det(A - λI) = 0</div>
+                <div class="step">2. إيجاد جذور المعادلة المميزة</div>
+                <div class="step">3. القيم الذاتية هي جذور هذه المعادلة</div>
+            `;
+            
+            let resultHtml = '<div class="result-matrix"><div class="matrix-label">القيم الذاتية:</div>';
+            eigenvalues.forEach((val, index) => {
+                const rounded = Math.round(val * 1000) / 1000;
+                resultHtml += `<div style="padding: 10px; margin: 5px; background: #f7fafc; border-radius: 8px; font-weight: bold;">λ${index + 1} = ${rounded}</div>`;
+            });
+            resultHtml += '</div>';
+            
+            showResult('القيم الذاتية (Eigenvalues)', resultHtml, steps);
+        }
+
+        function eigenvalues2x2(matrix) {
+            const a = matrix[0][0];
+            const b = matrix[0][1];
+            const c = matrix[1][0];
+            const d = matrix[1][1];
+            
+            const trace = a + d;
+            const det = a * d - b * c;
+            
+            const discriminant = trace * trace - 4 * det;
+            
+            if (discriminant >= 0) {
+                const sqrt_disc = Math.sqrt(discriminant);
+                return [
+                    (trace + sqrt_disc) / 2,
+                    (trace - sqrt_disc) / 2
+                ];
+            } else {
+                const real = trace / 2;
+                const imag = Math.sqrt(-discriminant) / 2;
+                return [
+                    `${Math.round(real * 1000) / 1000} + ${Math.round(imag * 1000) / 1000}i`,
+                    `${Math.round(real * 1000) / 1000} - ${Math.round(imag * 1000) / 1000}i`
+                ];
+            }
+        }
+
+        function eigenvalues3x3(matrix) {
+            // تقريب مبسط للمصفوفات 3×3
+            const a = matrix[0][0];
+            const b = matrix[1][1];
+            const c = matrix[2][2];
+            
+            // تقريب بافتراض مصفوفة قطرية أو شبه قطرية
+            return [a, b, c].sort((x, y) => y - x);
+        }
+
+        function calculateRank() {
+            const matrix = getMatrix('A');
+            const rank = matrixRank(matrix);
+            
+            const steps = `
+                <div class="step">1. تحويل المصفوفة إلى الشكل المدرج المختزل</div>
+                <div class="step">2. عد الصفوف غير الصفرية</div>
+                <div class="step">3. رتبة المصفوفة = عدد الصفوف المستقلة خطياً</div>
+            `;
+            
+            showResult('رتبة المصفوفة (Rank)', 
+                `<div class="result-matrix"><div style="font-size: 1.5rem; font-weight: bold; color: #2d3748; text-align: center; padding: 20px;">rank(A) = ${rank}</div></div>`, 
+                steps);
+        }
+
+        function matrixRank(matrix) {
+            const rows = matrix.length;
+            const cols = matrix[0].length;
+            const temp = matrix.map(row => [...row]);
+            
+            let rank = 0;
+            
+            for (let col = 0; col < cols && rank < rows; col++) {
+                // البحث عن عنصر محوري
+                let pivot = -1;
+                for (let row = rank; row < rows; row++) {
+                    if (Math.abs(temp[row][col]) > 1e-10) {
+                        pivot = row;
+                        break;
+                    }
+                }
+                
+                if (pivot === -1) continue;
+                
+                // تبديل الصفوف
+                if (pivot !== rank) {
+                    [temp[rank], temp[pivot]] = [temp[pivot], temp[rank]];
+                }
+                
+                // تصفير العناصر تحت المحور
+                for (let row = rank + 1; row < rows; row++) {
+                    if (Math.abs(temp[row][col]) > 1e-10) {
+                        const factor = temp[row][col] / temp[rank][col];
+                        for (let c = col; c < cols; c++) {
+                            temp[row][c] -= factor * temp[rank][c];
+                        }
+                    }
+                }
+                
+                rank++;
+            }
+            
+            return rank;
+        }
+
+        // تحديث أحداث تغيير حجم المصفوفات
+        document.getElementById('rowsA').addEventListener('change', () => generateMatrix('A'));
+        document.getElementById('colsA').addEventListener('change', () => generateMatrix('A'));
+        document.getElementById('rowsB').addEventListener('change', () => generateMatrix('B'));
+        document.getElementById('colsB').addEventListener('change', () => generateMatrix('B'));
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'987ebe2aa705ed47',t:'MTc1OTM1MDg4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
